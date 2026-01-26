@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>Two Moves 房间</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="room-container">
+
+  <!-- 身份选择 -->
+  <div id="roleSelect" class="card">
+      <h2>你是谁？</h2>
+      <button onclick="chooseRole('owl')">🐱 我是小猫头鹰</button>
+      <button onclick="chooseRole('fox')">🐺 我是小狼</button>
+  </div>
+
+  <!-- 主内容 -->
+  <div id="mainContent" style="display:none;">
+
+      <div class="top-bar">
+        <h1>🐱&🐺 の减肥大业</h1>
+        <div>
+          <button id="switchRoleBtn" onclick="switchRole()">切换身份</button>
+          <button id="exportBtn" onclick="exportData()">导出数据</button>
+        </div>
+      </div>
+
+      <!-- 月份切换 -->
+      <div class="month-switch">
+        <button onclick="prevMonth()">◀</button>
+        <span id="monthLabel"></span>
+        <button onclick="nextMonth()">▶</button>
+      </div>
+
+      <!-- 日历头 -->
+      <div class="calendar-header">
+        <div>一</div><div>二</div><div>三</div>
+        <div>四</div><div>五</div><div>六</div><div>日</div>
+      </div>
+
+      <!-- 日历 -->
+      <div id="calendar"></div>
+
+      <!-- 打卡 -->
+      <button id="checkinBtn"></button>
+      <button id="withdrawBtn" onclick="withdrawToday()">撤回今天打卡</button>
+
+      <!-- 连续 -->
+      <p id="streak"></p>
+
+      <!-- 折线图 -->
+      <div class="charts-container">
+        <canvas id="lineChart"></canvas>
+      </div>
+
+  </div>
+</div>
+
+<!-- 打卡弹窗 -->
+<div id="checkinModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal()">×</span>
+    <h3>今天运动打卡</h3>
+
+    <label>运动类型</label>
+    <select id="modalTypeSelect">
+      <option value="">请选择</option>
+      <option value="🏃跑步">🏃跑步</option>
+      <option value="🏋️健身HIT">🏋️健身HIT</option>
+      <option value="🥊拳击">🥊拳击</option>
+      <option value="🚶‍步行">🚶‍步行</option>
+      <option value="🤔其他">🤔其他</option>
+    </select>
+
+    <label>运动时长（分钟）</label>
+    <input type="number" id="modalDuration" min="1">
+
+    <button onclick="confirmCheckin()">确认打卡</button>
+  </div>
+</div>
+
+<script src="room.js"></script>
+</body>
+</html>
